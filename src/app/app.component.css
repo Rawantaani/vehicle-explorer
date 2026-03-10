@@ -1,0 +1,190 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1600') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0.15) 60%);
+}
+.hero-overlay {
+  position: fixed; 
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(255,255,255,0.15) 60%);
+  z-index: 0;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(900px, 100%);
+  padding: 80px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-inner h1 { font: 800 3rem Georgia, serif; color: #1a1a1a; margin-bottom: 12px; }
+.hero-inner p  { font-size: 1.1rem; color: #444; margin-bottom: 32px; }
+
+.card {
+  background: rgba(255,255,255,0.92);
+  border-radius: 16px;
+  padding: 32px 36px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  backdrop-filter: blur(8px);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 0.85rem; font-weight: 600; color: #333; text-align: left; }
+
+.wrap { position: relative; display: flex; align-items: center; }
+
+.wrap select,
+.wrap input {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  background: #fff;
+  appearance: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.wrap select:focus,
+.wrap input:focus { border-color: #5a9e2f; }
+
+.chevron, .cal-icon {
+  position: absolute;
+  right: 12px;
+  font-size: 0.95rem;
+  color: #888;
+  pointer-events: none;
+}
+
+
+
+.btn-show {
+  width: 100%;
+  padding: 16px;
+  background: #5a9e2f;
+  color: #fff;
+  font: 700 1.05rem/1 inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-show:hover  { background: #4a8a25; transform: translateY(-1px); }
+.btn-show:active { transform: translateY(0); }
+
+.results { width: 100%; margin-top: 32px; }
+
+.results-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.results-title { font: 700 1.4rem inherit; color: #1a1a1a; }
+
+.results-count {
+  font-size: 0.85rem;
+  background: #eaf4e0;
+  color: #5a9e2f;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.models { list-style: none; padding: 0; margin: 0; }
+
+.models li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-bottom: 1px solid #f2f2f2;
+  transition: background 0.15s;
+  cursor: default;
+}
+
+.models li:last-child { border-bottom: none; }
+.models li:hover { background: #f7faf3; }
+
+.model-index {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eaf4e0;
+  color: #5a9e2f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.model-name { flex: 1; font-weight: 500; color: #222; font-size: 0.95rem; }
+.model-arrow { color: #ccc; font-size: 0.9rem; }
+
+
+.empty-state {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.empty-icon  { font-size: 3rem; margin-bottom: 16px; }
+.empty-title { font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+.empty-msg   { font-size: 0.95rem; color: #777; max-width: 340px; margin: 0 auto; }
+
+.wrap input,
+.wrap select,
+.year-field .mat-mdc-text-field-wrapper {
+  height: 57px;       
+  padding: 0 14px;
+  font-size: 0.95rem;
+  border: 1.5px solid #6d6c6c; 
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  outline: none;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .fields { grid-template-columns: 1fr; }
+  .hero-inner h1 { font-size: 2rem; }
+}
